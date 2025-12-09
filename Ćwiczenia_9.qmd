@@ -1,0 +1,170 @@
+---
+title: "Prezentacja"
+author: "Mateusz Drąg"
+bibliography: references.bib
+execute:
+  echo: true
+format: 
+  revealjs:
+    theme: [default, style/theme.scss]
+    css: style/theme.css
+    html-math-method: mathml
+    margin-left: '3rem'
+    slide-number: true
+    navigation-mode: linear
+    embed-resources: true 
+    toc: false
+    toc-depth: 1
+    toc-title: "Plan przedmiotu"
+    show-slide-number: all
+    pdf-max-pages-per-slide: 1
+    code-block-bg: true
+    highlight-style: arrow
+progress: true
+menu: true
+smaller: true
+scrollable: false
+margin: 0.1
+revealOptions:
+  width: 1280
+  height: 720
+disable-layout: false
+transition: fade
+transition-speed: default
+engine: knitr
+---
+
+## Tabela z R
+
+````{r}
+knitr::kable(head(mtcars), caption = "Tabela mtcars")
+````
+
+
+## Tabele z `kableExtra` 
+
+```{r, eval = TRUE, message=F}
+library(kableExtra)
+mtcars[1:4, 1:6] %>% 
+  kbl(caption = "Recreating booktabs style") %>%
+  kable_classic(full_width = F, html_font = "Palatino")
+```
+
+
+```{r}
+kable(mtcars[1:4, 1:6])  %>% 
+  kable_paper(c("striped", "hover"), full_width = F)
+```
+
+
+
+
+
+## Wykres ggplot2
+
+````{r}
+library(ggplot2)
+
+ggplot(mtcars, aes(mpg, disp, color = mpg)) +
+  geom_point() +
+  theme_minimal()
+````
+
+
+
+# Wykres interaktywny (Plotly)
+
+````{r}
+library(plotly)
+
+plot_ly(mtcars,
+        x = ~mpg,
+        y = ~disp,
+        type = "scatter",
+        mode = "markers",
+        color = ~mpg)
+````
+
+
+
+# Obrazy i rysunki
+
+## Wstawienie obrazu
+
+
+::: columns
+:::{.column width="50%"}
+```         
+![logo](fig/pingwiny.png){fig-cap="Przykładowy rysunek" width=70%}
+```
+:::
+
+:::{.column width="50%"}
+![logo](fig/pingwiny.png){fig-cap="Przykładowy rysunek" width=70%}
+:::
+:::
+
+
+
+
+
+
+# Kod w środku tekstu
+
+-   Lata 70. w motoryzacji to okres przełomowy, naznaczony kryzysem paliwowym z 1973 roku. To moment, w którym potężne amerykańskie silniki V8, symbole ery 'Muscle Cars', musiały zmierzyć się z nową rzeczywistością ekonomiczną.
+
+Prezentowane dane pochodzą z magazynu Motor Trend z 1974 roku i doskonale obrazują ten konflikt: z jednej strony mamy ciężkie, luksusowe krążowniki szos o ogromnym spalaniu, a z drugiej – mniejsze, bardziej ekonomiczne samochody japońskie i europejskie, które zaczynały zdobywać rynek.
+
+
+# Podsumowanie analizy rynku
+
+## Wnioski o samochodach z lat 70.
+
+1.  **Era Muscle Cars:** W zbiorze dominują silniki V8, które oferują dużą moc, ale są bardzo nieekonomiczne.
+2.  **Kryzys paliwowy:** Dane z 1974 roku pokazują moment zwrotny – lżejsze samochody (często importowane) mają drastycznie mniejsze spalanie.
+3.  **Waga a osiągi:** Masa pojazdu jest kluczowym czynnikiem wpływającym negatywnie zarówno na przyspieszenie, jak i na zużycie paliwa.
+
+## Ciekawostka
+
+::: {.callout-tip}
+Najoszczędniejszym samochodem w tym zbiorze jest **Toyota Corolla** (33.9 MPG), a najmniej ekonomicznym **Lincoln Continental** (10.4 MPG).
+:::
+
+# Bibliografia
+
+Poniżej znajduje się lista źródeł i pakietów wykorzystanych w projekcie:
+
+::: {#refs}
+:::
+
+@Book{mueller2010,
+  author = {Mike Mueller},
+  title = {American Muscle Cars: A Full-Throttle History},
+  publisher = {Motorbooks},
+  year = {2010},
+  isbn = {978-0760338199},
+  address = {Minneapolis},
+}
+
+---
+
+# Layout slajdów
+
+## Dwie kolumny
+
+![](fig/fb_r.jpg)
+
+::: columns
+::: column
+Lewa część slajdu
+:::
+
+::: column
+Prawa część slajdu
+:::
+:::
+
+
+
+
+

@@ -1,0 +1,73 @@
+<style>
+/* --- WYMUSZENIE KOLORÓW (FIX) --- */
+
+/* 1. Tło i Baza - wymuszamy jasny tekst wszędzie */
+body, .reveal, .reveal .slides {
+  background-color: #0a0a0a !important; /* Prawie czarne tło */
+  background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%) !important;
+  color: #f0f0f0 !important; /* Jasny tekst (prawie biały) */
+}
+
+/* 2. Zwykły tekst (paragrafy, listy, span) */
+.reveal p, .reveal div, .reveal li, .reveal span, .reveal ul, .reveal ol {
+  color: #e0e0e0 !important;
+}
+
+/* 3. Nagłówki - muszą świecić */
+.reveal h1, .reveal h2, .reveal h3, .reveal h4, .title-slide h1 {
+  color: #ffffff !important;
+  font-family: 'Verdana', sans-serif !important;
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
+}
+
+.title-slide h1 {
+  color: #00f3ff !important; /* Neonowy tytuł */
+  border-bottom: 3px solid #ff00ff !important;
+}
+
+.title-slide .quarto-title-author-name {
+  color: #ff00ff !important;
+}
+
+/* 4. Tabele - najważniejsze! Często są czarne na czarnym */
+.reveal table {
+  color: white !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: #555 !important;
+}
+.reveal th {
+  color: #00f3ff !important; /* Nagłówki tabeli na niebiesko */
+  background-color: #222 !important;
+}
+.reveal td {
+  color: #ddd !important;
+  border-bottom: 1px solid #444 !important;
+}
+
+/* 5. Kod źródłowy i wyniki R */
+div.sourceCode, div.cell-output {
+  background-color: #111 !important;
+  border: 1px solid #333 !important;
+  border-radius: 5px;
+}
+code, pre, .sourceCode span {
+  color: #aaffaa !important; /* Kod na jasnozielono */
+  background-color: transparent !important;
+}
+
+/* 6. Linki */
+.reveal a {
+  color: #ff00ff !important;
+  text-decoration: underline !important;
+}
+
+/* 7. Callouty (Ramki z uwagami) */
+.callout {
+  background: #222 !important;
+  color: white !important;
+  border-left-color: #00f3ff !important;
+}
+.callout-header {
+  color: #00f3ff !important;
+}
+</style>
